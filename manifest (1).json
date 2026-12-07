@@ -1,0 +1,14 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "nabungnibo.vercel",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "nabungnibo.vercel",
+  "start_url": "https://nabungnibo.vercel.app/",
+  "theme_color": "#ffffff",
+  "categories": [
+    "finance"
+  ]
+}
