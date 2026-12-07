@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRIPFUND — Small Savings, Big Adventures.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 18px 40px -12px rgba(30, 41, 59, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7fc;
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Floating Liquid Mesh Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(145deg, #f0f6ff 0%, #f5f3ff 48%, #eef6ff 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.75;
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #bae6fd 0%, rgba(186, 230, 253, 0) 70%);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #e9d5ff 0%, rgba(233, 213, 255, 0) 70%);
+      top: 18%;
+      right: -110px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #c7d2fe 0%, rgba(199, 210, 254, 0) 70%);
+      bottom: -70px;
+      left: 15%;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -25px, 0) scale(1.06); }
+      100% { transform: translate3d(-15px, 20px, 0) scale(0.96); }
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .hero-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 245, 255, 0.68) 55%, rgba(245, 240, 255, 0.78) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 48px -14px rgba(59, 130, 246, 0.14),
+                  0 8px 20px -6px rgba(15, 23, 42, 0.05),
+                  inset 0 2px 2px rgba(255, 255, 255, 1);
+    }
+
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .liquid-pill:hover {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -6px rgba(59, 130, 246, 0.16);
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary-liquid {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+      box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.42),
+                  inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary-liquid:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 18px 32px -8px rgba(79, 70, 229, 0.52),
+                  inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-primary-liquid:active {
+      transform: scale(0.975);
+    }
+
+    /* Progress Bar Shimmer */
+    .progress-fill {
+      background: linear-gradient(90deg, #0ea5e9 0%, #3b82f6 45%, #8b5cf6 100%);
+      position: relative;
+      overflow: hidden;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2.6s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Entrance & Micro Animations */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stagger-1 { animation: slideUpFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-2 { animation: slideUpFade 0.45s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-3 { animation: slideUpFade 0.45s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-4 { animation: slideUpFade 0.45s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-5 { animation: slideUpFade 0.45s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes entryPop {
+      0% { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .entry-item-anim {
+      animation: entryPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    .celebrate-ring {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    /* Confetti Particle */
+    .confetti-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 100;
+      animation: confettiFall 1.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) rotate(540deg) scale(0.4); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 99px;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
+
+  <!-- Ambient Mesh Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="max-w-lg lg:max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-16">
+    
+    <!-- A. Header -->
+    <header class="stagger-1 flex items-center justify-between mb-5 px-0.5">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+            </svg>
+          </span>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">TRIPFUND</h1>
+          <span id="todayDatePill" class="hidden sm:inline-block text-[11px] font-semibold text-slate-500 bg-white/65 border border-white/90 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5 font-medium">Your next adventure starts here.</p>
+        <p id="todayDateMobile" class="sm:hidden text-[11px] font-semibold text-indigo-600/80 mt-0.5"></p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openTargetSheet()" class="liquid-pill px-3 py-2 rounded-2xl text-xs font-bold text-slate-700 flex items-center gap-1.5" title="Atur Target">
+          <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/>
+          </svg>
+          <span id="headerTargetBadge">Rp500rb</span>
+        </button>
+
+        <button onclick="openSettingsSheet()" class="liquid-pill w-9 h-9 rounded-2xl flex items-center justify-center text-slate-700" aria-label="Pengaturan">
+          <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop 2-Column / Mobile 1-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- Left Column: Hero Balance, Stats & Quick Deposit -->
+      <div class="lg:col-span-7 space-y-5">
+        
+        <!-- B. Main Balance Card -->
+        <section id="heroCard" class="stagger-2 hero-glass rounded-[32px] p-6 sm:p-7 relative overflow-hidden transition-all">
+          <!-- Subtle decorative specular highlight -->
+          <div class="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-gradient-to-br from-blue-400/20 to-violet-400/20 blur-2xl"></div>
+
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Savings</span>
+            <span id="statusPill" class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 text-[11px] font-bold">
+              On Track
+            </span>
+          </div>
+
+          <!-- Celebration Banner when Target Reached -->
+          <div id="completedBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-400/40 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="text-xs font-extrabold text-emerald-900">Adventure Fund Completed!</div>
+              <div class="text-[11px] text-emerald-700">Target tercapai! Kamu tetap bisa terus menabung ekstra.</div>
+            </div>
+          </div>
+
+          <!-- Big Total Amount -->
+          <div class="my-2">
+            <h2 id="totalDisplay" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              Rp0
+            </h2>
+          </div>
+
+          <!-- Progress Section -->
+          <div class="mt-5 space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <div class="text-xs font-semibold text-slate-600">
+                Target Perjalanan: <button onclick="openTargetSheet()" id="targetInlineBtn" class="font-extrabold text-slate-900 underline decoration-indigo-300 decoration-2 underline-offset-2 hover:text-indigo-600 transition-colors">Rp500.000</button>
+              </div>
+              <span id="percentDisplay" class="text-sm font-extrabold text-indigo-600 tabular-nums">0%</span>
+            </div>
+
+            <div class="w-full h-3.5 bg-white/80 rounded-full p-0.5 border border-white shadow-inner">
+              <div id="progressBar" class="progress-fill h-full rounded-full" style="width: 0%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
+              <span id="remainingAmountText" class="font-semibold text-slate-600">
+                Kurang <span class="text-slate-900 font-bold">Rp500.000</span> lagi
+              </span>
+              <span id="periodSummaryInline" class="text-[11px] font-medium text-slate-500">
+                Minggu ini: <strong class="text-slate-700">Rp0</strong> • Bulan ini: <strong class="text-slate-700">Rp0</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- 6. Estimasi Waktu Mencapai Target -->
+          <div class="mt-5 pt-4 border-t border-slate-200/60 flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p id="estimationMainText" class="text-xs font-bold text-slate-800 leading-snug">
+                Target kamu diperkirakan tercapai dalam 10 minggu sekolah.
+              </p>
+              <p id="estimationSubText" class="text-[11px] text-slate-500 mt-0.5">
+                Perkiraan ~50 hari sekolah (Senin–Jumat, tanpa setoran akhir pekan).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Statistik Sederhana (3 Kartu Ringkas) -->
+        <section class="stagger-3 grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="liquid-card rounded-3xl p-3.5 sm:p-4">
+            <div class="text-[11px] font-semibold text-slate-500 truncate">Total Tabungan</div>
+            <div id="statTotal" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 truncate tabular-nums">Rp0</div>
+            <div class="text-[10px] text-indigo-600 font-semibold mt-0.5">Terkumpul</div>
+          </div>
+
+          <div class="liquid-card rounded-3xl p-3.5 sm:p-4">
+            <div class="text-[11px] font-semibold text-slate-500 truncate">Hari Menabung</div>
+            <div id="statDays" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 tabular-nums">0 Hari</div>
+            <div class="text-[10px] text-emerald-600 font-semibold mt-0.5">Setoran bersih</div>
+          </div>
+
+          <div class="liquid-card rounded-3xl p-3.5 sm:p-4">
+            <div class="text-[11px] font-semibold text-slate-500 truncate">Rata-rata Setor</div>
+            <div id="statAverage" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 truncate tabular-nums">Rp0</div>
+            <div class="text-[10px] text-violet-600 font-semibold mt-0.5">Per setoran</div>
+          </div>
+        </section>
+
+        <!-- 4. Fitur Catat Tabungan -->
+        <section class="stagger-4 liquid-card rounded-[32px] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Catat Tabungan Bersih</h3>
+              <p class="text-[11px] text-slate-500">Tekan saat uang bersih benar-benar disisihkan</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/80 border border-white text-[10px] font-bold text-slate-600">
+              Senin – Jumat
+            </span>
+          </div>
+
+          <!-- Tombol Utama Rp10.000 -->
+          <button id="primaryDepositBtn" onclick="handleQuickAdd(10000, 'Setoran harian standar', this)" class="btn-primary-liquid w-full py-4 px-5 rounded-[22px] text-white flex items-center justify-between group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+              </div>
+              <div class="text-left">
+                <div class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">+ Rp10.000</div>
+                <div class="text-xs font-medium text-blue-100 mt-0.5">Setoran harian standar</div>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white/20 text-xs font-bold tracking-wide">
+              Simpan
+            </span>
+          </button>
+
+          <!-- Pilihan Nominal Cepat & Nominal Lain -->
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-2">Pilihan cepat atau input manual:</div>
+            <div class="grid grid-cols-5 gap-2">
+              <button onclick="handleQuickAdd(5000, 'Setoran ringan', this)" class="liquid-pill py-2.5 px-1 rounded-2xl text-center">
+                <div class="text-xs font-extrabold text-slate-800">+5rb</div>
+                <div class="text-[9px] text-slate-400 font-medium">Rp5.000</div>
+              </button>
+
+              <button onclick="handleQuickAdd(10000, 'Setoran standar', this)" class="liquid-pill py-2.5 px-1 rounded-2xl text-center border-indigo-200/80">
+                <div class="text-xs font-extrabold text-indigo-600">+10rb</div>
+                <div class="text-[9px] text-slate-400 font-medium">Standar</div>
+              </button>
+
+              <button onclick="handleQuickAdd(12000, 'Hemat jajan', this)" class="liquid-pill py-2.5 px-1 rounded-2xl text-center">
+                <div class="text-xs font-extrabold text-slate-800">+12rb</div>
+                <div class="text-[9px] text-slate-400 font-medium">Rp12.000</div>
+              </button>
+
+              <button onclick="handleQuickAdd(15000, 'Sisih ekstra', this)" class="liquid-pill py-2.5 px-1 rounded-2xl text-center">
+                <div class="text-xs font-extrabold text-slate-800">+15rb</div>
+                <div class="text-[9px] text-slate-400 font-medium">Rp15.000</div>
+              </button>
+
+              <button onclick="openCustomSheet()" class="liquid-pill py-2.5 px-1 rounded-2xl text-center bg-indigo-50/80 hover:bg-indigo-100/80">
+                <div class="text-xs font-extrabold text-indigo-700">Lainnya</div>
+                <div class="text-[9px] text-indigo-500 font-semibold">Manual</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Milestones, Motivation & History -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- 8. Milestones & Motivational Card -->
+        <section class="stagger-4 liquid-card rounded-[32px] p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Savings Milestones</h3>
+            <span id="milestoneCounter" class="text-[11px] font-bold text-indigo-600">0 / 5 Tercapai</span>
+          </div>
+
+          <!-- Horizontal Scrollable Milestone Pills -->
+          <div id="milestonesRow" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Injected via JS -->
+          </div>
+
+          <!-- Motivational Quote -->
+          <div class="p-3 rounded-2xl bg-white/60 border border-white/90 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+              </svg>
+            </span>
+            <p id="motivationText" class="text-xs font-medium text-slate-700 leading-relaxed">
+              Sedikit demi sedikit, perjalanan impianmu semakin dekat.
+            </p>
+          </div>
+        </section>
+
+        <!-- 7. Riwayat Tabungan -->
+        <section class="stagger-5 liquid-card rounded-[32px] p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3.5">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Riwayat Tabungan</h3>
+              <p id="historySubtitle" class="text-[11px] text-slate-500">Catatan setoran terbaru</p>
+            </div>
+            <button id="toggleHistoryBtn" onclick="toggleShowAllHistory()" class="hidden liquid-pill px-3 py-1.5 rounded-full text-[11px] font-bold text-indigo-600">
+              Lihat Semua
+            </button>
+          </div>
+
+          <div id="historyList" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-8 text-center text-[11px] text-slate-400 font-medium">
+      TRIPFUND — Small Savings, Big Adventures. • Tersimpan otomatis di perangkatmu
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       BOTTOM SHEETS (Custom Amount, Target, Settings, Confirm)
+       ========================================================= -->
+  <div id="sheetBackdrop" onclick="closeAllSheets()" class="fixed inset-0 bg-slate-900/30 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-250 z-40"></div>
+
+  <!-- 1. Custom Nominal Bottom Sheet -->
+  <div id="customSheet" class="fixed bottom-0 inset-x-0 max-w-lg mx-auto hero-glass rounded-t-[34px] p-6 pb-8 z-50 transform translate-y-full transition-transform duration-300 ease-out">
+    <div class="w-11 h-1.5 bg-slate-300/90 rounded-full mx-auto mb-5"></div>
+    <h4 class="text-base font-extrabold text-slate-900">Input Nominal Tabungan</h4>
+    <p class="text-xs text-slate-500 mt-0.5 mb-4">Masukkan nominal uang bersih yang berhasil kamu sisihkan hari ini.</p>
+
+    <div class="relative mb-2">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 font-extrabold text-slate-400 text-base">Rp</span>
+      <input id="customAmountInput" type="number" inputmode="numeric" min="1" placeholder="Contoh: 12000" class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/90 border border-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-extrabold text-slate-900 text-lg shadow-xs" />
+    </div>
+    <p id="customErrorMsg" class="hidden text-xs font-semibold text-rose-500 mb-3">Masukkan nominal lebih dari Rp0.</p>
+
+    <!-- Quick helper chips inside sheet -->
+    <div class="flex flex-wrap gap-2 mb-5 mt-3">
+      <button type="button" onclick="setCustomInput(7000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp7.000</button>
+      <button type="button" onclick="setCustomInput(10000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp10.000</button>
+      <button type="button" onclick="setCustomInput(20000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp20.000</button>
+      <button type="button" onclick="setCustomInput(25000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp25.000</button>
+    </div>
+
+    <div class="flex gap-2.5">
+      <button type="button" onclick="closeAllSheets()" class="flex-1 py-3.5 rounded-2xl bg-white/80 border border-white text-slate-600 font-bold text-sm">Batal</button>
+      <button type="button" onclick="submitCustomAmount()" class="flex-1 py-3.5 rounded-2xl btn-primary-liquid text-white font-bold text-sm">Simpan Tabungan</button>
+    </div>
+  </div>
+
+  <!-- 2. Target Setting Bottom Sheet -->
+  <div id="targetSheet" class="fixed bottom-0 inset-x-0 max-w-lg mx-auto hero-glass rounded-t-[34px] p-6 pb-8 z-50 transform translate-y-full transition-transform duration-300 ease-out">
+    <div class="w-11 h-1.5 bg-slate-300/90 rounded-full mx-auto mb-5"></div>
+    <h4 class="text-base font-extrabold text-slate-900">Target Jalan-Jalan</h4>
+    <p class="text-xs text-slate-500 mt-0.5 mb-4">Tentukan total dana perjalanan yang ingin kamu kumpulkan.</p>
+
+    <div class="relative mb-2">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 font-extrabold text-slate-400 text-base">Rp</span>
+      <input id="targetAmountInput" type="number" inputmode="numeric" min="1000" placeholder="500000" class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/90 border border-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-extrabold text-slate-900 text-lg shadow-xs" />
+    </div>
+    <p id="targetErrorMsg" class="hidden text-xs font-semibold text-rose-500 mb-3">Target tabungan harus lebih dari Rp0.</p>
+
+    <div class="flex flex-wrap gap-2 mb-5 mt-3">
+      <button type="button" onclick="setTargetInput(300000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp300rb</button>
+      <button type="button" onclick="setTargetInput(500000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp500rb</button>
+      <button type="button" onclick="setTargetInput(750000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp750rb</button>
+      <button type="button" onclick="setTargetInput(1000000)" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700">Rp1 Juta</button>
+    </div>
+
+    <div class="flex gap-2.5">
+      <button type="button" onclick="closeAllSheets()" class="flex-1 py-3.5 rounded-2xl bg-white/80 border border-white text-slate-600 font-bold text-sm">Batal</button>
+      <button type="button" onclick="submitTargetAmount()" class="flex-1 py-3.5 rounded-2xl btn-primary-liquid text-white font-bold text-sm">Simpan Target</button>
+    </div>
+  </div>
+
+  <!-- 3. Settings & Backup Bottom Sheet -->
+  <div id="settingsSheet" class="fixed bottom-0 inset-x-0 max-w-lg mx-auto hero-glass rounded-t-[34px] p-6 pb-8 z-50 transform translate-y-full transition-transform duration-300 ease-out">
+    <div class="w-11 h-1.5 bg-slate-300/90 rounded-full mx-auto mb-5"></div>
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h4 class="text-base font-extrabold text-slate-900">Pengaturan & Cadangan</h4>
+        <p class="text-xs text-slate-500">Kelola target, backup JSON, atau reset data</p>
+      </div>
+      <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-slate-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-2.5">
+      <!-- Ubah Target -->
+      <button onclick="openTargetSheet()" class="w-full liquid-pill p-3.5 rounded-2xl flex items-center justify-between text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Ubah Target Tabungan</div>
+            <div id="settingsTargetSub" class="text-[11px] text-slate-500">Saat ini: Rp500.000</div>
+          </div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+        </svg>
+      </button>
+
+      <!-- Ekspor JSON -->
+      <button onclick="exportBackupJSON()" class="w-full liquid-pill p-3.5 rounded-2xl flex items-center justify-between text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Ekspor Backup (JSON)</div>
+            <div class="text-[11px] text-slate-500">Unduh file cadangan tabunganmu</div>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-sky-600">Unduh</span>
+      </button>
+
+      <!-- Impor JSON -->
+      <label class="w-full liquid-pill p-3.5 rounded-2xl flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">Impor Backup (JSON)</div>
+            <div class="text-[11px] text-slate-500">Pulihkan data dari file JSON</div>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-600">Pilih File</span>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+      </label>
+
+      <!-- Two-Step Reset Data -->
+      <div class="pt-2">
+        <div id="resetStep1">
+          <button onclick="showResetStep2()" class="w-full py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/15 border border-rose-200/80 text-rose-600 font-bold text-xs transition-colors">
+            Reset Semua Data Tabungan
+          </button>
+        </div>
+        <div id="resetStep2" class="hidden p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200 space-y-2.5">
+          <p class="text-xs font-bold text-rose-800">Yakin ingin menghapus seluruh riwayat & mengembalikan target ke Rp500.000?</p>
+          <p class="text-[11px] text-rose-600">Tindakan ini tidak bisa dibatalkan kecuali kamu punya file backup.</p>
+          <div class="flex gap-2">
+            <button onclick="cancelResetStep2()" class="flex-1 py-2 rounded-xl bg-white text-slate-700 font-bold text-xs">Batal</button>
+            <button onclick="confirmResetAll()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Ya, Hapus Semua</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Delete Single Entry Confirmation Sheet -->
+  <div id="deleteConfirmSheet" class="fixed bottom-0 inset-x-0 max-w-lg mx-auto hero-glass rounded-t-[34px] p-6 pb-8 z-50 transform translate-y-full transition-transform duration-300 ease-out">
+    <div class="w-11 h-1.5 bg-slate-300/90 rounded-full mx-auto mb-5"></div>
+    <h4 class="text-base font-extrabold text-slate-900">Hapus Catatan Tabungan?</h4>
+    <p id="deleteConfirmText" class="text-xs text-slate-500 mt-1 mb-5">Catatan ini akan dihapus dan total tabungan akan dihitung ulang.</p>
+    <div class="flex gap-2.5">
+      <button onclick="closeAllSheets()" class="flex-1 py-3.5 rounded-2xl bg-white/80 border border-white text-slate-600 font-bold text-sm">Batal</button>
+      <button id="confirmDeleteBtn" class="flex-1 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg shadow-rose-500/25">Hapus</button>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 hero-glass px-4 py-2.5 rounded-full text-xs font-bold text-slate-800 shadow-xl opacity-0 -translate-y-3 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 max-w-[90vw]">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+    <span id="toastMsg" class="truncate">Tabungan berhasil dicatat!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & BACKWARD-COMPATIBLE LOCALSTORAGE INITIALIZATION
+    // =========================================================================
+    const STORAGE_KEY = 'liquid_savings_v1'; // Preserve key so existing data never breaks
+    const DEFAULT_TARGET = 500000;
+    const STANDARD_DAILY = 10000;
+    const MILESTONES = [50000, 100000, 250000, 500000, 1000000];
+    const MOTIVATIONS = [
+      'Sedikit demi sedikit, perjalanan impianmu semakin dekat.',
+      'Konsisten Rp10.000 per hari sekolah = Rp50.000 tiap minggu!',
+      'Setiap rupiah yang disisihkan hari ini adalah tiket liburanmu nanti.',
+      'Bukan soal seberapa besar, tapi seberapa rutin kamu menyisihkan.',
+      'Sabtu & Minggu libur nabung, Senin sampai Jumat gas lagi!'
+    ];
+
+    let appState = loadInitialState();
+    let displayedTotal = 0;
+    let showAllHistory = false;
+    let pendingDeleteId = null;
+    let motivationIndex = 0;
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const entries = Array.isArray(parsed.entries) ? parsed.entries.map(normalizeEntry) : [];
+          return {
+            target: typeof parsed.target === 'number' && parsed.target > 0 ? parsed.target : DEFAULT_TARGET,
+            entries
+          };
+        }
+      } catch (e) {
+        console.error('Gagal memuat data:', e);
+      }
+      return { target: DEFAULT_TARGET, entries: [] };
+    }
+
+    function normalizeEntry(item) {
+      return {
+        id: item.id || Date.now() + Math.random(),
+        amount: Number(item.amount) || 0,
+        note: item.note || 'Setoran tabungan',
+        timestamp: item.timestamp || item.id || Date.now(),
+        time: item.time || formatLegacyTimestamp(item.timestamp || item.id || Date.now())
+      };
+    }
+
+    function formatLegacyTimestamp(ts) {
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return 'Baru saja';
+      const datePart = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      const timePart = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      return `${datePart} • ${timePart}`;
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Gagal menyimpan ke penyimpanan browser', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 2. FORMATTING & DATE HELPERS
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function formatCompactRupiah(num) {
+      if (num >= 1000000 && num % 1000000 === 0) return `Rp${num / 1000000}jt`;
+      if (num >= 1000) return `Rp${(num / 1000).toLocaleString('id-ID')}rb`;
+      return formatRupiah(num);
+    }
+
+    function renderHeaderDate() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('todayDatePill').textContent = formatted;
+      document.getElementById('todayDateMobile').textContent = formatted;
+    }
+
+    function getStartOfWeek(date) {
+      const d = new Date(date);
+      const day = d.getDay(); // 0 = Sun, 1 = Mon
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      d.setDate(diff);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+
+    function getStartOfMonth(date) {
+      const d = new Date(date.getFullYear(), date.getMonth(), 1);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+
+    // =========================================================================
+    // 3. CORE ACTIONS (ADD, DELETE, TARGET, RESET, BACKUP)
+    // =========================================================================
+    function handleQuickAdd(amount, note, btnEl) {
+      if (btnEl) {
+        const rect = btnEl.getBoundingClientRect();
+        spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+      }
+      addSaving(amount, note);
+    }
+
+    function addSaving(amount, note) {
+      const cleanAmount = Math.round(Number(amount));
+      if (!cleanAmount || cleanAmount <= 0) {
+        showToast('Nominal harus lebih dari Rp0', 'error');
+        return false;
+      }
+
+      const prevTotal = appState.entries.reduce((sum, e) => sum + e.amount, 0);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const newEntry = {
+        id: Date.now(),
+        amount: cleanAmount,
+        note: note || 'Setoran tabungan',
+        timestamp: now.getTime(),
+        time: `${dateStr} • ${timeStr}`
+      };
+
+      appState.entries.unshift(newEntry);
+      persistState();
+      renderApp();
+
+      const newTotal = prevTotal + cleanAmount;
+      // Check if target just completed
+      if (prevTotal < appState.target && newTotal >= appState.target) {
+        showToast('Selamat! Target jalan-jalan tercapai!', 'success');
+        spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.3, 32);
+      } else {
+        showToast(`+${formatRupiah(cleanAmount)} masuk ke tabungan!`, 'success');
+      }
+      return true;
+    }
+
+    function promptDeleteEntry(id) {
+      const entry = appState.entries.find(item => item.id === id);
+      if (!entry) return;
+      pendingDeleteId = id;
+      document.getElementById('deleteConfirmText').textContent =
+        `Hapus setoran ${formatRupiah(entry.amount)} (${entry.time})? Total tabungan akan otomatis disesuaikan.`;
+      openSheet('deleteConfirmSheet');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if (pendingDeleteId !== null) {
+        appState.entries = appState.entries.filter(item => item.id !== pendingDeleteId);
+        pendingDeleteId = null;
+        persistState();
+        renderApp();
+        showToast('Catatan berhasil dihapus', 'neutral');
+      }
+      closeAllSheets();
+    });
+
+    function showResetStep2() {
+      document.getElementById('resetStep1').classList.add('hidden');
+      document.getElementById('resetStep2').classList.remove('hidden');
+    }
+
+    function cancelResetStep2() {
+      document.getElementById('resetStep2').classList.add('hidden');
+      document.getElementById('resetStep1').classList.remove('hidden');
+    }
+
+    function confirmResetAll() {
+      appState = { target: DEFAULT_TARGET, entries: [] };
+      showAllHistory = false;
+      persistState();
+      renderApp();
+      cancelResetStep2();
+      closeAllSheets();
+      showToast('Semua data tabungan telah direset', 'neutral');
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: 'TRIPFUND',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `tripfund-backup-${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const candidate = parsed.data ? parsed.data : parsed;
+          if (!candidate || !Array.isArray(candidate.entries)) {
+            throw new Error('Format file tidak valid');
+          }
+          appState = {
+            target: typeof candidate.target === 'number' && candidate.target > 0 ? candidate.target : DEFAULT_TARGET,
+            entries: candidate.entries.map(normalizeEntry)
+          };
+          persistState();
+          renderApp();
+          closeAllSheets();
+          showToast('Data backup berhasil dipulihkan!', 'success');
+        } catch (err) {
+          showToast('File JSON tidak valid atau rusak', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 4. NUMBER COUNTING ANIMATION & UI RENDERING
+    // =========================================================================
+    function animateTotalNumber(targetValue) {
+      const el = document.getElementById('totalDisplay');
+      const startValue = displayedTotal;
+      const diff = targetValue - startValue;
+      if (diff === 0) {
+        el.textContent = formatRupiah(targetValue);
+        return;
+      }
+      const duration = 420;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + diff * eased);
+        el.textContent = formatRupiah(current);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          displayedTotal = targetValue;
+          el.textContent = formatRupiah(targetValue);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function calculateSchoolEstimation(remaining, count, average) {
+      if (remaining <= 0) {
+        return {
+          main: 'Target jalan-jalan kamu sudah terpenuhi!',
+          sub: 'Kamu bebas menambah tabungan ekstra untuk bekal di lokasi.'
+        };
+      }
+
+      // Gunakan standar Rp10.000/hari sekolah jika belum ada riwayat atau rata-rata terlalu kecil,
+      // dan gunakan rata-rata aktual jika pengguna sudah mencatat tabungan.
+      const dailyRate = count > 0 && average > 0 ? average : STANDARD_DAILY;
+      const schoolDaysNeeded = Math.ceil(remaining / dailyRate);
+      const schoolWeeksNeeded = Math.max(1, Math.ceil(schoolDaysNeeded / 5));
+
+      const rateLabel = count > 0 && Math.round(average) !== STANDARD_DAILY
+        ? `rata-rata setoran ${formatRupiah(average)}`
+        : `standar Rp10.000/hari sekolah`;
+
+      return {
+        main: `Target kamu diperkirakan tercapai dalam ${schoolWeeksNeeded} minggu sekolah.`,
+        sub: `Perkiraan ~${schoolDaysNeeded} hari sekolah (Senin–Jumat, ${rateLabel}, libur akhir pekan).`
+      };
+    }
+
+    function renderApp() {
+      const entries = appState.entries;
+      const target = appState.target;
+      const total = entries.reduce((sum, item) => sum + item.amount, 0);
+      const count = entries.length;
+      const average = count > 0 ? Math.round(total / count) : 0;
+
+      // Weekly & Monthly calculations
+      const now = new Date();
+      const weekStart = getStartOfWeek(now);
+      const monthStart = getStartOfMonth(now);
+
+      let weeklyTotal = 0;
+      let monthlyTotal = 0;
+
+      entries.forEach(item => {
+        const ts = Number(item.timestamp) || 0;
+        if (ts >= weekStart) weeklyTotal += item.amount;
+        if (ts >= monthStart) monthlyTotal += item.amount;
+      });
+
+      // Percentage & Remaining
+      const rawPct = target > 0 ? (total / target) * 100 : 0;
+      const barPct = Math.min(100, Math.max(0, rawPct));
+      const displayPct = Math.floor(rawPct);
+      const remaining = Math.max(0, target - total);
+      const isCompleted = total >= target;
+
+      // Update Hero Card
+      animateTotalNumber(total);
+      document.getElementById('headerTargetBadge').textContent = formatCompactRupiah(target);
+      document.getElementById('targetInlineBtn').textContent = formatRupiah(target);
+      document.getElementById('settingsTargetSub').textContent = `Saat ini: ${formatRupiah(target)}`;
+      document.getElementById('percentDisplay').textContent = `${displayPct}%`;
+      document.getElementById('progressBar').style.width = `${barPct}%`;
+
+      const heroCard = document.getElementById('heroCard');
+      const completedBanner = document.getElementById('completedBanner');
+      const statusPill = document.getElementById('statusPill');
+
+      if (isCompleted) {
+        completedBanner.classList.remove('hidden');
+        heroCard.classList.add('celebrate-ring');
+        statusPill.textContent = 'Target Tercapai!';
+        statusPill.className = 'px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-[11px] font-bold';
+        const extra = total - target;
+        document.getElementById('remainingAmountText').innerHTML = extra > 0
+          ? `Surplus <span class="text-emerald-700 font-bold">+${formatRupiah(extra)}</span> di atas target`
+          : `<span class="text-emerald-700 font-bold">100% Terpenuhi</span>`;
+      } else {
+        completedBanner.classList.add('hidden');
+        heroCard.classList.remove('celebrate-ring');
+        statusPill.textContent = count === 0 ? 'Siap Mulai' : 'On Track';
+        statusPill.className = 'px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 text-[11px] font-bold';
+        document.getElementById('remainingAmountText').innerHTML =
+          `Kurang <span class="text-slate-900 font-bold">${formatRupiah(remaining)}</span> lagi`;
+      }
+
+      document.getElementById('periodSummaryInline').innerHTML =
+        `Minggu ini: <strong class="text-slate-800">${formatRupiah(weeklyTotal)}</strong> • Bulan ini: <strong class="text-slate-800">${formatRupiah(monthlyTotal)}</strong>`;
+
+      // Update Estimation
+      const est = calculateSchoolEstimation(remaining, count, average);
+      document.getElementById('estimationMainText').textContent = est.main;
+      document.getElementById('estimationSubText').textContent = est.sub;
+
+      // Update 3 Simple Stats
+      document.getElementById('statTotal').textContent = formatRupiah(total);
+      document.getElementById('statDays').textContent = `${count} Hari`;
+      document.getElementById('statAverage').textContent = formatRupiah(average);
+
+      // Update Milestones
+      renderMilestones(total);
+
+      // Update History List
+      renderHistory(entries);
+    }
+
+    function renderMilestones(total) {
+      const container = document.getElementById('milestonesRow');
+      let achievedCount = 0;
+
+      container.innerHTML = MILESTONES.map(ms => {
+        const unlocked = total >= ms;
+        if (unlocked) achievedCount++;
+        return `
+          <div class="shrink-0 px-3 py-2 rounded-2xl border flex items-center gap-1.5 transition-all ${
+            unlocked
+              ? 'bg-gradient-to-r from-indigo-500/15 to-violet-500/15 border-indigo-300/80 text-indigo-900 shadow-2xs'
+              : 'bg-white/45 border-white/70 text-slate-400'
+          }">
+            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
+              unlocked ? 'bg-indigo-600 text-white' : 'bg-slate-200/80 text-slate-400'
+            }">
+              ${unlocked ? '✓' : '•'}
+            </span>
+            <span class="text-xs font-extrabold">${formatCompactRupiah(ms)}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('milestoneCounter').textContent = `${achievedCount} / ${MILESTONES.length} Tercapai`;
+    }
+
+    function renderHistory(entries) {
+      const listEl = document.getElementById('historyList');
+      const toggleBtn = document.getElementById('toggleHistoryBtn');
+      const subtitleEl = document.getElementById('historySubtitle');
+
+      if (entries.length === 0) {
+        toggleBtn.classList.add('hidden');
+        subtitleEl.textContent = 'Belum ada transaksi';
+        listEl.innerHTML = `
+          <div class="py-8 px-4 text-center rounded-2xl bg-white/45 border border-white/80">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mx-auto mb-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
+              </svg>
+            </div>
+            <div class="text-xs font-bold text-slate-700">Belum ada tabungan tercatat</div>
+            <p class="text-[11px] text-slate-500 mt-1 max-w-[230px] mx-auto">
+              Tekan tombol <strong class="text-indigo-600">+ Rp10.000</strong> setelah menyisihkan uang jajan hari ini.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      subtitleEl.textContent = `Menampilkan ${showAllHistory ? entries.length : Math.min(5, entries.length)} dari ${entries.length} setoran`;
+
+      if (entries.length > 5) {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = showAllHistory ? 'Tampilkan Ringkas' : `Lihat Semua (${entries.length})`;
+      } else {
+        toggleBtn.classList.add('hidden');
+      }
+
+      const visibleEntries = showAllHistory ? entries : entries.slice(0, 5);
+
+      listEl.innerHTML = visibleEntries.map(item => `
+        <div class="entry-item-anim flex items-center justify-between p-3 rounded-2xl bg-white/65 hover:bg-white/85 border border-white/90 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/12 text-emerald-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums">+${formatRupiah(item.amount)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.note)} • ${escapeHtml(item.time)}</div>
+            </div>
+          </div>
+
+          <button onclick="promptDeleteEntry(${item.id})" class="w-8 h-8 rounded-xl hover:bg-rose-500/10 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors" title="Hapus catatan">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleShowAllHistory() {
+      showAllHistory = !showAllHistory;
+      renderHistory(appState.entries);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. BOTTOM SHEET CONTROLLERS
+    // =========================================================================
+    const SHEET_IDS = ['customSheet', 'targetSheet', 'settingsSheet', 'deleteConfirmSheet'];
+
+    function openSheet(sheetId) {
+      closeAllSheets(false);
+      const backdrop = document.getElementById('sheetBackdrop');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      const sheet = document.getElementById(sheetId);
+      if (sheet) {
+        sheet.classList.remove('translate-y-full');
+      }
+    }
+
+    function closeAllSheets(hideBackdrop = true) {
+      SHEET_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('translate-y-full');
+      });
+      if (hideBackdrop) {
+        const backdrop = document.getElementById('sheetBackdrop');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+      }
+      cancelResetStep2();
+    }
+
+    function openCustomSheet() {
+      const input = document.getElementById('customAmountInput');
+      document.getElementById('customErrorMsg').classList.add('hidden');
+      input.value = '';
+      openSheet('customSheet');
+      setTimeout(() => input.focus(), 180);
+    }
+
+    function setCustomInput(val) {
+      const input = document.getElementById('customAmountInput');
+      input.value = val;
+      document.getElementById('customErrorMsg').classList.add('hidden');
+      input.focus();
+    }
+
+    function submitCustomAmount() {
+      const input = document.getElementById('customAmountInput');
+      const errEl = document.getElementById('customErrorMsg');
+      const val = Math.round(Number(input.value));
+
+      if (!val || val <= 0) {
+        errEl.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      if (addSaving(val, 'Nominal manual')) {
+        closeAllSheets();
+      }
+    }
+
+    function openTargetSheet() {
+      const input = document.getElementById('targetAmountInput');
+      document.getElementById('targetErrorMsg').classList.add('hidden');
+      input.value = appState.target;
+      openSheet('targetSheet');
+      setTimeout(() => input.focus(), 180);
+    }
+
+    function setTargetInput(val) {
+      const input = document.getElementById('targetAmountInput');
+      input.value = val;
+      document.getElementById('targetErrorMsg').classList.add('hidden');
+      input.focus();
+    }
+
+    function submitTargetAmount() {
+      const input = document.getElementById('targetAmountInput');
+      const errEl = document.getElementById('targetErrorMsg');
+      const val = Math.round(Number(input.value));
+
+      if (!val || val <= 0) {
+        errEl.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      appState.target = val;
+      persistState();
+      renderApp();
+      closeAllSheets();
+      showToast(`Target diperbarui ke ${formatRupiah(val)}`, 'success');
+    }
+
+    function openSettingsSheet() {
+      cancelResetStep2();
+      openSheet('settingsSheet');
+    }
+
+    // Enter key support on bottom sheet inputs
+    document.getElementById('customAmountInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCustomAmount();
+    });
+    document.getElementById('targetAmountInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitTargetAmount();
+    });
+
+    // =========================================================================
+    // 6. TOAST, CONFETTI & MOTIVATIONAL ROTATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      const msg = document.getElementById('toastMsg');
+
+      msg.textContent = message;
+      dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+        type === 'error' ? 'bg-rose-500' :
+        type === 'neutral' ? 'bg-slate-500' : 'bg-emerald-500'
+      );
+
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    function spawnConfetti(originX, originY, count = 14) {
+      const colors = ['#3b82f6', '#8b5cf6', '#10b981', '#06b6d4', '#f59e0b'];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'confetti-dot';
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const velocity = 55 + Math.random() * 85;
+        dot.style.setProperty('--tx', `${Math.cos(angle) * velocity}px`);
+        dot.style.setProperty('--ty', `${Math.sin(angle) * velocity - 35}px`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1400);
+      }
+    }
+
+    function startMotivationCycle() {
+      const el = document.getElementById('motivationText');
+      setInterval(() => {
+        motivationIndex = (motivationIndex + 1) % MOTIVATIONS.length;
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.textContent = MOTIVATIONS[motivationIndex];
+          el.style.opacity = '1';
+        }, 220);
+      }, 9000);
+      el.style.transition = 'opacity 0.25s ease';
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP APPLICATION
+    // =========================================================================
+    renderHeaderDate();
+    renderApp();
+    startMotivationCycle();
+  </script>
+</body>
+</html>
